@@ -1,4 +1,4 @@
-release ?= 24.10.4
+release ?= 25.12.6
 target ?= x86
 subtarget ?= 64
 build_profile ?= generic
