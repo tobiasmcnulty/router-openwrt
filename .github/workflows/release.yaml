@@ -6,14 +6,17 @@ on:
 
 name: Upload Release Asset
 
+permissions:
+  contents: write
+
 jobs:
   # https://github.com/actions/upload-release-asset#example-workflow---upload-a-release-asset
   build:
     name: Upload Release Asset
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7.0.1
       - name: Set vars stage 1
         run: |
           export TAG=$(echo ${{ github.ref }} | cut -d'/' -f3)
@@ -29,6 +32,6 @@ jobs:
           make release="${{ env.release }}" target="${{ env.target }}" subtarget="${{ env.subtarget }}" build_profile="${{ env.build_profile }}"
           ls ${{ env.target_dir }}/
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ env.target_dir }}/*
